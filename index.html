@@ -15,7 +15,7 @@
 body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30243a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{max-width:1180px;margin:auto;padding:28px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{max-width:1180px;margin:auto;padding:28px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:23px}
 .brand small{display:block;color:var(--pink);font:10px system-ui;letter-spacing:.32em;text-transform:uppercase;margin-top:3px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
@@ -25,19 +25,19 @@ main{max-width:1180px;margin:20px auto;padding:0 24px 60px}
 .intro{margin:22px 0 25px}
 .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
 h1,h2,h3,p{margin-top:0}
-h1{font:clamp(30px,5vw,48px)/1.08 Georgia,serif;margin:8px 0}
+h1{font:clamp(28px,5vw,44px)/1.08 Georgia,serif;margin:8px 0}
 .intro p{color:var(--muted);max-width:650px}
 .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:20px;align-items:start}
 .panel{background:linear-gradient(145deg,#211e2c,#191722);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 45px #0003}
 .cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .pill{font-size:11px;color:var(--pink);border:1px solid #67475e;border-radius:999px;padding:4px 9px}
 .profile{overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#15131d}
-.profile-art{height:230px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#65506f,#30263b 48%,#17151f 82%);font:76px Georgia,serif;color:#f1d8e9;position:relative}
+.profile-art{height:210px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#65506f,#30263b 48%,#17151f 82%);font:72px Georgia,serif;color:#f1d8e9;position:relative}
 .profile-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#15131d 0,transparent 45%)}
 .profile-art span{z-index:1;text-shadow:0 5px 25px #0008}
 .profile-content{padding:18px}
 .name-line{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.name-line h2{font:28px Georgia,serif;margin:0}
+.name-line h2{font:26px Georgia,serif;margin:0}
 .age{color:var(--muted)}
 .meta{color:var(--gold);font-size:12px;margin:5px 0 12px}
 .bio{color:#d5cfdf;min-height:48px}
@@ -48,7 +48,7 @@ h1{font:clamp(30px,5vw,48px)/1.08 Georgia,serif;margin:8px 0}
 .pass{background:#292531;color:#d9d2e3}
 .like{background:linear-gradient(120deg,#bd79a7,#8875c8);border:0!important;color:white}
 .empty{padding:40px 18px;text-align:center;color:var(--muted)}
-.empty strong{display:block;color:var(--text);font:23px Georgia,serif;margin-bottom:8px}
+.empty strong{display:block;color:var(--text);font:22px Georgia,serif;margin-bottom:8px}
 .side h3{font:22px Georgia,serif;margin-bottom:4px}
 .side p{font-size:13px;color:var(--muted)}
 .match-list{display:grid;gap:9px;margin-top:15px}
@@ -64,225 +64,475 @@ h1{font:clamp(30px,5vw,48px)/1.08 Georgia,serif;margin:8px 0}
 .field.full{grid-column:1/-1}
 label{font-size:12px;color:var(--muted)}
 input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#13111b;color:var(--text);outline:none}
-textarea{min-height:95px;resize:vertical}
+textarea{min-height:90px;resize:vertical}
 input:focus,textarea:focus,select:focus{border-color:var(--violet)}
 .primary{background:linear-gradient(120deg,#bd79a7,#8875c8);color:white;border:0;border-radius:11px;padding:12px 17px;font-weight:700}
+.secondary{background:#292531;color:#d9d2e3;border:1px solid var(--line);border-radius:11px;padding:12px 17px}
 .notice{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding:8px 12px;margin-top:16px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee5f5;color:#241b2a;padding:11px 17px;border-radius:999px;box-shadow:0 8px 30px #0006;display:none;z-index:5}
+.login-box{max-width:420px;margin:40px auto}
+.char-list{display:grid;gap:10px;margin:16px 0}
+.char-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#211e2b;cursor:pointer}
+.char-item:hover{border-color:var(--pink)}
+.char-item.active{border-color:var(--pink);background:#342535}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-size:11px;text-align:center}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.side{order:2}header{align-items:flex-start;flex-direction:column}.profile-art{height:190px}}
-@media(max-width:460px){main{padding:0 14px 40px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions button{padding:11px 7px}}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.side{order:2}header{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){main{padding:0 14px 40px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">AXIØM <small>Les affinités du Panthéon</small></div>
-  <nav aria-label="Navigation">
+  <nav id="main-nav" style="display:none">
     <button class="navbtn active" data-tab="discover">Découvrir</button>
     <button class="navbtn" data-tab="matches">Mes matchs <span id="match-count">0</span></button>
-    <button class="navbtn" data-tab="profile">Mon profil</button>
+    <button class="navbtn" data-tab="chars">Mes personnages</button>
+    <button class="navbtn" data-tab="account">Compte</button>
   </nav>
 </header>
 
 <main>
-  <section class="intro">
-    <div class="eyebrow">Rencontres, alliances et destinées</div>
-    <h1>Certains liens étaient écrits.<br>Les autres sont à découvrir.</h1>
-    <p>Un regard, une affinité, un match. Parcourez les âmes du Panthéon et voyez où les Voies vous conduisent.</p>
+  <!-- ÉCRAN DE CONNEXION / CRÉATION DE COMPTE -->
+  <section id="auth" class="section active">
+    <div class="panel login-box">
+      <div class="eyebrow">Accès au Panthéon</div>
+      <h2 style="font:28px Georgia,serif;margin:8px 0 4px">Connexion ou création</h2>
+      <p style="color:var(--muted);font-size:14px">Chaque compte est protégé par un code. Tu peux y ranger plusieurs personnages.</p>
+
+      <div class="formgrid" style="margin-top:18px">
+        <div class="field full">
+          <label>Nom du compte (pseudo joueur)</label>
+          <input id="auth-name" maxlength="30" placeholder="Ex. Liora">
+        </div>
+        <div class="field full">
+          <label>Code d’accès (minimum 4 caractères)</label>
+          <input id="auth-code" type="password" maxlength="40" placeholder="••••••••">
+        </div>
+        <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="primary" id="btn-login" type="button">Se connecter</button>
+          <button class="secondary" id="btn-create" type="button">Créer un compte</button>
+        </div>
+      </div>
+      <div class="notice">Prototype local : les données restent sur cet appareil (localStorage). La synchro JSONBin se fera plus tard via un petit serveur pour ne pas exposer la clé.</div>
+    </div>
   </section>
 
-  <section id="discover" class="section active">
+  <!-- DÉCOUVRIR -->
+  <section id="discover" class="section">
     <div class="layout">
       <div class="panel">
-        <div class="cardtop"><span class="eyebrow">À découvrir</span><span class="pill" id="remaining">Profils disponibles</span></div>
+        <div class="cardtop">
+          <span class="eyebrow">À découvrir</span>
+          <span class="pill" id="remaining">Profils disponibles</span>
+        </div>
         <div id="discovery-card"></div>
       </div>
       <aside class="panel side">
+        <h3>Personnage actif</h3>
+        <p id="active-char-label" style="margin-bottom:12px">—</p>
         <h3>Vos affinités</h3>
         <p>Les rencontres réciproques apparaîtront ici.</p>
         <div id="recent-matches" class="match-list"></div>
-        <div class="notice">Un match se forme lorsque deux membres se sont mutuellement likés. Les likes restent privés tant qu'ils ne sont pas réciproques.</div>
+        <div class="notice">Un match se forme quand deux personnages se sont mutuellement likés.</div>
       </aside>
     </div>
   </section>
 
+  <!-- MATCHS -->
   <section id="matches" class="section">
     <div class="panel">
-      <div class="eyebrow">Les liens réciproques</div><h2 style="font:30px Georgia,serif;margin:8px 0 4px">Mes matchs</h2>
-      <p style="color:var(--muted)">Les profils avec lesquels l'intérêt est partagé.</p>
+      <div class="eyebrow">Les liens réciproques</div>
+      <h2 style="font:28px Georgia,serif;margin:8px 0 4px">Mes matchs</h2>
+      <p style="color:var(--muted)">Les personnages avec lesquels l’intérêt est partagé.</p>
       <div id="all-matches" class="match-list"></div>
     </div>
   </section>
 
-  <section id="profile" class="section">
+  <!-- GESTION DES PERSONNAGES -->
+  <section id="chars" class="section">
     <div class="panel">
-      <div class="eyebrow">Votre empreinte</div><h2 style="font:30px Georgia,serif;margin:8px 0 4px">Créer / modifier mon profil</h2>
-      <p style="color:var(--muted)">Présentez votre personnage aux autres membres d'Axiøm.</p>
-      <form id="profile-form" class="formgrid">
-        <div class="field"><label for="p-name">Nom du personnage</label><input id="p-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
-        <div class="field"><label for="p-age">Âge</label><input id="p-age" maxlength="20" placeholder="Ex. 19 ans / immortel"></div>
-        <div class="field"><label for="p-way">Voie</label><select id="p-way"><option>À définir</option><option>Abondance</option><option>Beauté</option><option>Harmonie</option><option>Finalité</option><option>Nihilité</option><option>Souvenir</option><option>Axiøm</option></select></div>
-        <div class="field"><label for="p-pronouns">Pronoms / recherche</label><input id="p-pronouns" maxlength="50" placeholder="Facultatif"></div>
-        <div class="field full"><label for="p-bio">Présentation</label><textarea id="p-bio" maxlength="500" placeholder="Quelques mots sur votre personnage, ses envies, son caractère..."></textarea></div>
-        <div class="field full"><label for="p-tags">Centres d'intérêt (séparés par des virgules)</label><input id="p-tags" maxlength="180" placeholder="Art, voyages, philosophie..."></div>
-        <div class="field full"><button class="primary" type="submit">Enregistrer mon profil</button></div>
+      <div class="eyebrow">Tes âmes</div>
+      <h2 style="font:28px Georgia,serif;margin:8px 0 4px">Mes personnages</h2>
+      <p style="color:var(--muted)">Tu peux en créer plusieurs et choisir lequel est actif pour liker / matcher.</p>
+
+      <div id="my-chars" class="char-list"></div>
+
+      <h3 style="margin-top:28px;font:22px Georgia,serif">Créer / modifier un personnage</h3>
+      <form id="char-form" class="formgrid">
+        <input type="hidden" id="edit-char-id">
+        <div class="field"><label>Nom du personnage</label><input id="c-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
+        <div class="field"><label>Âge</label><input id="c-age" maxlength="20" placeholder="Ex. 19 ans / immortel"></div>
+        <div class="field"><label>Voie</label>
+          <select id="c-way">
+            <option>À définir</option><option>Abondance</option><option>Beauté</option>
+            <option>Harmonie</option><option>Destruction</option><option>Nihilité</option>
+            <option>Souvenir</option><option>Allégresse</option><option>Erudition</option>
+            <option>Préservation</option><option>Permanence</option><option>Enigmata</option><option>Equilibre</option>
+            <option>Sans Eclat</option>
+          </select>
+        </div>
+        <div class="field"><label>Pronoms</label><input id="c-pronouns" maxlength="30" placeholder="Elle / Il / Iel…"></div>
+        <div class="field full"><label>Présentation</label><textarea id="c-bio" maxlength="500" placeholder="Quelques mots sur le personnage…"></textarea></div>
+        <div class="field full"><label>Centres d’intérêt (virgules)</label><input id="c-tags" maxlength="180" placeholder="Art, voyages, philosophie…"></div>
+        <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="primary" type="submit">Enregistrer</button>
+          <button class="secondary" type="button" id="btn-cancel-edit" style="display:none">Annuler</button>
+        </div>
       </form>
-      <div class="notice">Synchronisation activée via le proxy sécurisé <code>/api/axiom</code> (avec secours localStorage).</div>
+    </div>
+  </section>
+
+  <!-- COMPTE -->
+  <section id="account" class="section">
+    <div class="panel">
+      <div class="eyebrow">Ton accès</div>
+      <h2 style="font:28px Georgia,serif;margin:8px 0 4px">Compte</h2>
+      <p id="account-info" style="color:var(--muted)"></p>
+      <button class="secondary" id="btn-logout" style="margin-top:16px">Se déconnecter</button>
+      <div class="notice" style="margin-top:20px">
+        Les données de ce prototype sont stockées uniquement dans le navigateur (localStorage).  
+        Pour une vraie synchro entre joueurs, il faudra un petit backend qui parle à JSONBin sans jamais exposer la clé.
+      </div>
     </div>
   </section>
 </main>
+
 <footer>Axiøm · Panthéon des Voies · Prototype de rencontre communautaire</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const JSONBIN_BIN_ID = "6b2a687b27a63f3294d3a8d2";
-const JSONBIN_PROXY_URL = "/api/axiom";
-const JSONBIN_ENABLED = true; // Actif après déploiement du proxy /api/axiom
-const STORAGE_KEY = "axiom_dating_demo_v1";
+/* =========================================================
+   CONFIGURATION
+   ========================================================= */
+const STORAGE_KEY = "axiom_dating_v2";
+const JSONBIN_ENABLED = false;          // rester false tant qu’il n’y a pas de proxy
+const JSONBIN_PROXY_URL = "/api/axiom"; // endpoint serveur qui garde la clé secrète
 
+/* Démo de départ (visibles par tout le monde) */
 const demoProfiles = [
-  {id:"demo-lyra",name:"Lyra",age:"Ancienne",way:"Beauté",pronouns:"Elle",bio:"Collectionne les œuvres d'art et les secrets. Cherche quelqu'un qui sache soutenir une conversation jusqu'à l'aube.",tags:["Art","Musique","Secrets"],symbol:"✦"},
-  {id:"demo-cael",name:"Cael",age:"27 ans",way:"Harmonie",pronouns:"Il",bio:"Diplomate malgré lui, rêve d'un endroit où personne ne lui demanderait de régler les querelles divines.",tags:["Théâtre","Paix","Voyages"],symbol:"☾"},
-  {id:"demo-nyx",name:"Nyx",age:"Inconnu",way:"Nihilité",pronouns:"Iel",bio:"Aime les silences confortables, les questions impossibles et les gens qui n'ont pas peur du vide.",tags:["Philosophie","Nuit","Étrange"],symbol:"∅"},
-  {id:"demo-orion",name:"Orion",age:"34 ans",way:"Finalité",pronouns:"Il",bio:"Un esprit méthodique, un humour sec et une passion parfaitement déraisonnable pour les jardins.",tags:["Jardins","Stratégie","Thé"],symbol:"♜"}
+  {id:"demo-lyra", accountId:"demo", name:"Lyra", age:"Ancienne", way:"Beauté", pronouns:"Elle",
+   bio:"Collectionne les œuvres d’art et les secrets. Cherche quelqu’un qui sache soutenir une conversation jusqu’à l’aube.",
+   tags:["Art","Musique","Secrets"], symbol:"✦"},
+  {id:"demo-cael", accountId:"demo", name:"Cael", age:"27 ans", way:"Harmonie", pronouns:"Il",
+   bio:"Diplomate malgré lui, rêve d’un endroit où personne ne lui demanderait de régler les querelles divines.",
+   tags:["Théâtre","Paix","Voyages"], symbol:"☾"},
+  {id:"demo-nyx", accountId:"demo", name:"Nyx", age:"Inconnu", way:"Nihilité", pronouns:"Iel",
+   bio:"Aime les silences confortables, les questions impossibles et les gens qui n’ont pas peur du vide.",
+   tags:["Philosophie","Nuit","Étrange"], symbol:"∅"},
+  {id:"demo-orion", accountId:"demo", name:"Orion", age:"34 ans", way:"Destruction", pronouns:"Il",
+   bio:"Un esprit méthodique, un humour sec et une passion parfaitement déraisonnable pour les jardins.",
+   tags:["Jardins","Stratégie","Thé"], symbol:"♜"}
 ];
 
+/* =========================================================
+   ÉTAT
+   ========================================================= */
 let data = loadData();
+let session = null;          // { accountId, activeCharId }
 let currentIndex = 0;
-let activeTab = "discover";
 
 function loadData(){
   try{
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if(saved && Array.isArray(saved.profiles) && Array.isArray(saved.likes)) return saved;
+    if(saved && Array.isArray(saved.accounts) && Array.isArray(saved.profiles)) return saved;
   }catch(e){}
-  return {profiles:demoProfiles,likes:[],matches:[],blocks:[],currentUserId:"local-user"};
-}
-
-function saveDataLocalOnly(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  return {
+    accounts: [],          // {id, name, codeHash}
+    profiles: demoProfiles,
+    likes: [],             // {from, to, createdAt}
+    matches: []
+  };
 }
 
 function saveData(){
-  saveDataLocalOnly();
-  if(!JSONBIN_ENABLED) return;
-  fetch(JSONBIN_PROXY_URL,{
-    method:"PUT",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(data)
-  }).then(response=>{
-    if(!response.ok) throw new Error("Échec de synchronisation");
-  }).catch(error=>{
-    console.error("Axiøm : synchronisation JSONBin indisponible.",error);
-    toast("Sauvegarde locale effectuée ; synchronisation distante indisponible.");
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  if(JSONBIN_ENABLED){
+    fetch(JSONBIN_PROXY_URL,{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    }).catch(()=> toast("Sauvegarde locale ok ; synchro distante indisponible."));
+  }
+}
+
+/* Simple hash (suffisant pour un prototype local, pas pour de la vraie sécu) */
+function simpleHash(str){
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = ((h<<5)-h) + str.charCodeAt(i); h|=0; }
+  return "h"+Math.abs(h).toString(16);
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(()=> el.style.display="none", 2400);
+}
+
+function esc(s=""){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+document.getElementById("btn-create").onclick = ()=>{
+  const name = document.getElementById("auth-name").value.trim();
+  const code = document.getElementById("auth-code").value;
+  if(!name || code.length < 4){ toast("Nom + code d’au moins 4 caractères."); return; }
+  if(data.accounts.some(a=>a.name.toLowerCase()===name.toLowerCase())){
+    toast("Ce nom de compte existe déjà."); return;
+  }
+  const id = "acc-"+Date.now();
+  data.accounts.push({id, name, codeHash: simpleHash(code)});
+  saveData();
+  session = {accountId:id, activeCharId:null};
+  enterApp();
+  toast("Compte créé. Ajoute maintenant ton premier personnage.");
+  showTab("chars");
+};
+
+document.getElementById("btn-login").onclick = ()=>{
+  const name = document.getElementById("auth-name").value.trim();
+  const code = document.getElementById("auth-code").value;
+  const acc = data.accounts.find(a=>a.name.toLowerCase()===name.toLowerCase());
+  if(!acc || acc.codeHash !== simpleHash(code)){
+    toast("Nom ou code incorrect."); return;
+  }
+  session = {accountId:acc.id, activeCharId:null};
+  // restaurer le dernier perso actif s’il existe
+  const myChars = data.profiles.filter(p=>p.accountId===acc.id);
+  if(myChars.length) session.activeCharId = myChars[0].id;
+  enterApp();
+  toast("Bienvenue "+acc.name);
+};
+
+document.getElementById("btn-logout").onclick = ()=>{
+  session = null;
+  document.getElementById("main-nav").style.display = "none";
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("auth").classList.add("active");
+};
+
+function enterApp(){
+  document.getElementById("auth").classList.remove("active");
+  document.getElementById("main-nav").style.display = "flex";
+  updateAccountInfo();
+  renderAll();
+  showTab("discover");
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+document.querySelectorAll(".navbtn").forEach(btn=>{
+  btn.addEventListener("click",()=> showTab(btn.dataset.tab));
+});
+
+function showTab(tab){
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active", s.id===tab));
+  if(tab==="chars") renderMyChars();
+  if(tab==="matches") renderMatches();
+  if(tab==="account") updateAccountInfo();
+}
+
+/* =========================================================
+   PERSONNAGES
+   ========================================================= */
+function myProfiles(){
+  return data.profiles.filter(p=>p.accountId===session.accountId);
+}
+
+function activeProfile(){
+  return data.profiles.find(p=>p.id===session.activeCharId);
+}
+
+function renderMyChars(){
+  const list = myProfiles();
+  const root = document.getElementById("my-chars");
+  if(!list.length){
+    root.innerHTML = '<div class="empty"><strong>Aucun personnage.</strong>Crée-en un ci-dessous.</div>';
+    return;
+  }
+  root.innerHTML = list.map(p=>`
+    <div class="char-item ${p.id===session.activeCharId?'active':''}" data-id="${p.id}">
+      <div class="avatar">${esc(p.symbol||p.name[0]||"✧")}</div>
+      <div style="flex:1">
+        <strong>${esc(p.name)}</strong>
+        <small>${esc(p.way||"")} · ${esc(p.age||"")}</small>
+      </div>
+      <button class="secondary" style="padding:6px 10px;font-size:12px" data-edit="${p.id}">Modifier</button>
+    </div>`).join("");
+
+  root.querySelectorAll(".char-item").forEach(el=>{
+    el.onclick = (e)=>{
+      if(e.target.dataset.edit) return;
+      session.activeCharId = el.dataset.id;
+      renderMyChars();
+      renderAll();
+      toast("Personnage actif : "+activeProfile().name);
+    };
+  });
+  root.querySelectorAll("[data-edit]").forEach(btn=>{
+    btn.onclick = (e)=>{
+      e.stopPropagation();
+      const p = data.profiles.find(x=>x.id===btn.dataset.edit);
+      if(!p) return;
+      document.getElementById("edit-char-id").value = p.id;
+      document.getElementById("c-name").value = p.name||"";
+      document.getElementById("c-age").value = p.age||"";
+      document.getElementById("c-way").value = p.way||"À définir";
+      document.getElementById("c-pronouns").value = p.pronouns||"";
+      document.getElementById("c-bio").value = p.bio||"";
+      document.getElementById("c-tags").value = (p.tags||[]).join(", ");
+      document.getElementById("btn-cancel-edit").style.display = "inline-block";
+    };
   });
 }
 
-async function syncFromServer(){
-  if(!JSONBIN_ENABLED) return;
-  try{
-    const response=await fetch(JSONBIN_PROXY_URL,{method:"GET",cache:"no-store"});
-    if(!response.ok) throw new Error("Lecture distante impossible");
-    const payload=await response.json();
-    // JSONBin v3 renvoie souvent { record: { ... } }
-    const remote = payload && payload.record ? payload.record : payload;
-    if(remote && Array.isArray(remote.profiles) && Array.isArray(remote.likes)){
-      data = {
-        profiles: remote.profiles,
-        likes: remote.likes,
-        matches: Array.isArray(remote.matches) ? remote.matches : [],
-        blocks: Array.isArray(remote.blocks) ? remote.blocks : [],
-        currentUserId: remote.currentUserId || data.currentUserId || "local-user"
-      };
-      saveDataLocalOnly();
-      renderAll();
-    }
-  }catch(error){
-    console.error("Axiøm : impossible de charger les données distantes.",error);
-    toast("Données locales chargées ; serveur indisponible.");
+document.getElementById("btn-cancel-edit").onclick = ()=>{
+  document.getElementById("char-form").reset();
+  document.getElementById("edit-char-id").value = "";
+  document.getElementById("btn-cancel-edit").style.display = "none";
+};
+
+document.getElementById("char-form").onsubmit = (e)=>{
+  e.preventDefault();
+  if(!session) return;
+  const id = document.getElementById("edit-char-id").value;
+  const name = document.getElementById("c-name").value.trim();
+  if(!name){ toast("Le nom est obligatoire."); return; }
+
+  const payload = {
+    name,
+    age: document.getElementById("c-age").value.trim(),
+    way: document.getElementById("c-way").value,
+    pronouns: document.getElementById("c-pronouns").value.trim(),
+    bio: document.getElementById("c-bio").value.trim(),
+    tags: document.getElementById("c-tags").value.split(",").map(x=>x.trim()).filter(Boolean),
+    symbol: (name[0]||"✧").toUpperCase(),
+    accountId: session.accountId
+  };
+
+  if(id){
+    const idx = data.profiles.findIndex(p=>p.id===id);
+    if(idx>=0) data.profiles[idx] = {...data.profiles[idx], ...payload};
+  }else{
+    const newId = "char-"+Date.now();
+    data.profiles.push({id:newId, ...payload});
+    session.activeCharId = newId;
   }
+  saveData();
+  document.getElementById("char-form").reset();
+  document.getElementById("edit-char-id").value = "";
+  document.getElementById("btn-cancel-edit").style.display = "none";
+  renderMyChars();
+  renderAll();
+  toast("Personnage enregistré.");
+};
+
+/* =========================================================
+   DÉCOUVERTE & LIKES
+   ========================================================= */
+function otherProfiles(){
+  return data.profiles.filter(p=>p.accountId !== session.accountId);
 }
 
-function currentUser(){ return data.profiles.find(p=>p.id===data.currentUserId); }
-function otherProfiles(){ return data.profiles.filter(p=>p.id!==data.currentUserId); }
-function hasLike(from,to){ return data.likes.some(l=>l.from===from && l.to===to); }
+function hasLike(from,to){
+  return data.likes.some(l=>l.from===from && l.to===to);
+}
+
 function mutualMatches(){
-  return otherProfiles().filter(p=>hasLike(data.currentUserId,p.id)&&hasLike(p.id,data.currentUserId));
+  if(!session?.activeCharId) return [];
+  return otherProfiles().filter(p=>
+    hasLike(session.activeCharId, p.id) && hasLike(p.id, session.activeCharId)
+  );
 }
-function toast(message){
-  const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
-  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",2400);
-}
-function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 function renderCard(){
-  const list=otherProfiles();
-  while(currentIndex<list.length && (hasLike(data.currentUserId,list[currentIndex].id)||list[currentIndex]._passed)) currentIndex++;
-  const p=list[currentIndex];
-  const root=document.getElementById("discovery-card");
-  document.getElementById("remaining").textContent=p?`${list.length-currentIndex} profil(s) à explorer`:"Tour terminé";
-  if(!p){
-    root.innerHTML='<div class="empty"><strong>Vous avez fait le tour du Panthéon.</strong>Revenez plus tard, ou créez votre profil pour rejoindre les rencontres.</div>';
+  const root = document.getElementById("discovery-card");
+  const label = document.getElementById("active-char-label");
+  const active = activeProfile();
+
+  if(!active){
+    root.innerHTML = '<div class="empty"><strong>Choisis un personnage actif</strong>Va dans « Mes personnages » pour en créer ou en sélectionner un.</div>';
+    label.textContent = "Aucun personnage actif";
+    document.getElementById("remaining").textContent = "—";
     return;
   }
-  root.innerHTML=`<article class="profile">
+  label.textContent = active.name + " (" + (active.way||"") + ")";
+
+  const list = otherProfiles();
+  // on ignore ceux déjà likés par le perso actif
+  while(currentIndex < list.length && hasLike(session.activeCharId, list[currentIndex].id)) currentIndex++;
+
+  const p = list[currentIndex];
+  document.getElementById("remaining").textContent = p ? `${list.length-currentIndex} profil(s) restants` : "Tour terminé";
+
+  if(!p){
+    root.innerHTML = '<div class="empty"><strong>Tu as fait le tour du Panthéon.</strong>Reviens plus tard ou crée de nouveaux personnages.</div>';
+    return;
+  }
+
+  root.innerHTML = `<article class="profile">
     <div class="profile-art"><span>${esc(p.symbol||"✧")}</span></div>
     <div class="profile-content">
       <div class="name-line"><h2>${esc(p.name)}</h2><span class="age">${esc(p.age||"")}</span></div>
       <div class="meta">${esc(p.way||"Voie inconnue")} · ${esc(p.pronouns||"")}</div>
-      <p class="bio">${esc(p.bio||"Cette âme n'a pas encore rédigé sa présentation.")}</p>
+      <p class="bio">${esc(p.bio||"Cette âme n’a pas encore rédigé sa présentation.")}</p>
       <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <div class="actions"><button class="pass" id="pass-btn">Passer</button><button class="like" id="like-btn">♥ J'aime</button></div>
+      <div class="actions">
+        <button class="pass" id="pass-btn">Passer</button>
+        <button class="like" id="like-btn">♥ J’aime</button>
+      </div>
     </div></article>`;
-  document.getElementById("pass-btn").onclick=()=>{currentIndex++;renderCard();};
-  document.getElementById("like-btn").onclick=()=>like(p);
+
+  document.getElementById("pass-btn").onclick = ()=>{ currentIndex++; renderCard(); };
+  document.getElementById("like-btn").onclick = ()=> like(p);
 }
+
 function like(profile){
-  if(!hasLike(data.currentUserId,profile.id)) data.likes.push({from:data.currentUserId,to:profile.id,createdAt:Date.now()});
-  saveData();
-  if(hasLike(profile.id,data.currentUserId)){
-    toast(`C'est un match avec ${profile.name} ! ♥`);
-  }else toast("Like envoyé. À voir si l'intérêt est partagé...");
-  currentIndex++;renderAll();
+  if(!session?.activeCharId) return;
+  if(!hasLike(session.activeCharId, profile.id)){
+    data.likes.push({from:session.activeCharId, to:profile.id, createdAt:Date.now()});
+    saveData();
+  }
+  if(hasLike(profile.id, session.activeCharId)){
+    toast(`C’est un match avec ${profile.name} ! ♥`);
+  }else{
+    toast("Like envoyé. À voir si l’intérêt est partagé…");
+  }
+  currentIndex++;
+  renderAll();
 }
+
 function renderMatches(){
-  const matches=mutualMatches();
-  const html=matches.length?matches.map(p=>`<div class="match"><div class="avatar">${esc(p.symbol||p.name[0]||"✧")}</div><div><strong>${esc(p.name)}</strong><small>${esc(p.way||"Voie inconnue")}</small></div><span class="heart">♥</span></div>`).join(""):'<div class="empty"><strong>Pas encore de match.</strong>Les destins prennent parfois leur temps.</div>';
-  document.getElementById("all-matches").innerHTML=html;
-  document.getElementById("recent-matches").innerHTML=matches.length?matches.slice(0,3).map(p=>`<div class="match"><div class="avatar">${esc(p.symbol||p.name[0]||"✧")}</div><div><strong>${esc(p.name)}</strong><small>${esc(p.way||"")}</small></div><span class="heart">♥</span></div>`).join(""):'<div class="empty">Vos futurs matchs apparaîtront ici.</div>';
-  document.getElementById("match-count").textContent=matches.length;
+  const matches = mutualMatches();
+  const html = matches.length
+    ? matches.map(p=>`<div class="match"><div class="avatar">${esc(p.symbol||p.name[0]||"✧")}</div><div><strong>${esc(p.name)}</strong><small>${esc(p.way||"")}</small></div><span class="heart">♥</span></div>`).join("")
+    : '<div class="empty"><strong>Pas encore de match.</strong>Les destins prennent parfois leur temps.</div>';
+  document.getElementById("all-matches").innerHTML = html;
+  document.getElementById("recent-matches").innerHTML = matches.length
+    ? matches.slice(0,3).map(p=>`<div class="match"><div class="avatar">${esc(p.symbol||p.name[0]||"✧")}</div><div><strong>${esc(p.name)}</strong><small>${esc(p.way||"")}</small></div><span class="heart">♥</span></div>`).join("")
+    : '<div class="empty">Tes futurs matchs apparaîtront ici.</div>';
+  document.getElementById("match-count").textContent = matches.length;
 }
-function renderProfile(){
-  const p=currentUser();if(!p)return;
-  document.getElementById("p-name").value=p.name||"";
-  document.getElementById("p-age").value=p.age||"";
-  document.getElementById("p-way").value=p.way||"À définir";
-  document.getElementById("p-pronouns").value=p.pronouns||"";
-  document.getElementById("p-bio").value=p.bio||"";
-  document.getElementById("p-tags").value=(p.tags||[]).join(", ");
+
+function updateAccountInfo(){
+  if(!session) return;
+  const acc = data.accounts.find(a=>a.id===session.accountId);
+  const count = myProfiles().length;
+  document.getElementById("account-info").textContent =
+    `Connecté en tant que « ${acc?.name||"?"} » · ${count} personnage(s)`;
 }
-function renderAll(){renderCard();renderMatches();}
-document.querySelectorAll(".navbtn").forEach(btn=>btn.addEventListener("click",()=>{
-  activeTab=btn.dataset.tab;
-  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b===btn));
-  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===activeTab));
-  if(activeTab==="profile")renderProfile();
-  if(activeTab==="matches")renderMatches();
-}));
-document.getElementById("profile-form").addEventListener("submit",e=>{
-  e.preventDefault();
-  const p=currentUser()||{id:data.currentUserId};
-  p.name=document.getElementById("p-name").value.trim();
-  p.age=document.getElementById("p-age").value.trim();
-  p.way=document.getElementById("p-way").value;
-  p.pronouns=document.getElementById("p-pronouns").value.trim();
-  p.bio=document.getElementById("p-bio").value.trim();
-  p.tags=document.getElementById("p-tags").value.split(",").map(x=>x.trim()).filter(Boolean);
-  p.symbol=(p.name[0]||"✧").toUpperCase();
-  if(!data.profiles.some(x=>x.id===p.id))data.profiles.push(p);
-  saveData();toast("Profil enregistré sur cet appareil.");renderAll();
-});
+
+function renderAll(){
+  renderCard();
+  renderMatches();
+}
+
+/* démarrage */
 renderAll();
-syncFromServer();
 </script>
 </body>
 </html>
