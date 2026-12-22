@@ -127,7 +127,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
         <div class="field full"><label for="p-tags">Centres d'intérêt (séparés par des virgules)</label><input id="p-tags" maxlength="180" placeholder="Art, voyages, philosophie..."></div>
         <div class="field full"><button class="primary" type="submit">Enregistrer mon profil</button></div>
       </form>
-      <div class="notice">Prototype : les données sont actuellement enregistrées dans le navigateur (localStorage). La synchronisation entre membres sera branchée à JSONBin dans l'étape suivante.</div>
+      <div class="notice">Synchronisation activée via le proxy sécurisé <code>/api/axiom</code> (avec secours localStorage).</div>
     </div>
   </section>
 </main>
@@ -135,35 +135,16 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/*
-  CONFIGURATION JSONBIN
-  Bin ID fourni : 6b2a687b27a63f3294d3a8d2
-
-  SÉCURITÉ :
-  La clé JSONBin est volontairement absente de ce fichier.
-  Ne placez jamais une clé secrète dans un HTML/JavaScript publié.
-  Configurez un endpoint serveur (ex. /api/axiom) qui conserve la clé
-  dans une variable d'environnement et relaie les lectures/écritures JSONBin.
-
-  Contrat attendu pour /api/axiom :
-    GET  /api/axiom  -> retourne le document JSON du Bin
-    PUT  /api/axiom  -> reçoit le document JSON complet et le sauvegarde
-
-  Document attendu :
-    { profiles: [], likes: [{from,to,createdAt}], matches: [], blocks: [] }
-
-  Tant que l'endpoint n'est pas configuré, le site utilise localStorage.
-*/
 const JSONBIN_BIN_ID = "6b2a687b27a63f3294d3a8d2";
 const JSONBIN_PROXY_URL = "/api/axiom";
-const JSONBIN_ENABLED = false; // Passer à true après déploiement du proxy sécurisé.
+const JSONBIN_ENABLED = true; // Actif après déploiement du proxy /api/axiom
 const STORAGE_KEY = "axiom_dating_demo_v1";
-const JSONBIN_ACCESS_KEY = $2a$10$mNpjBt5/Ta.DJZIRSLS7b.C.MYJ507S7aaBeSGQSIWwdSlaaJMeVm
+
 const demoProfiles = [
- {id:"demo-lyra",name:"Lyra",age:"Ancienne",way:"Beauté",pronouns:"Elle",bio:"Collectionne les œuvres d'art et les secrets. Cherche quelqu'un qui sache soutenir une conversation jusqu'à l'aube.",tags:["Art","Musique","Secrets"],symbol:"✦"},
- {id:"demo-cael",name:"Cael",age:"27 ans",way:"Harmonie",pronouns:"Il",bio:"Diplomate malgré lui, rêve d'un endroit où personne ne lui demanderait de régler les querelles divines.",tags:["Théâtre","Paix","Voyages"],symbol:"☾"},
- {id:"demo-nyx",name:"Nyx",age:"Inconnu",way:"Nihilité",pronouns:"Iel",bio:"Aime les silences confortables, les questions impossibles et les gens qui n'ont pas peur du vide.",tags:["Philosophie","Nuit","Étrange"],symbol:"∅"},
- {id:"demo-orion",name:"Orion",age:"34 ans",way:"Allégresse",pronouns:"Il",bio:"Un esprit méthodique, un humour sec et une passion parfaitement déraisonnable pour les jardins.",tags:["Jardins","Stratégie","Thé"],symbol:"♜"}
+  {id:"demo-lyra",name:"Lyra",age:"Ancienne",way:"Beauté",pronouns:"Elle",bio:"Collectionne les œuvres d'art et les secrets. Cherche quelqu'un qui sache soutenir une conversation jusqu'à l'aube.",tags:["Art","Musique","Secrets"],symbol:"✦"},
+  {id:"demo-cael",name:"Cael",age:"27 ans",way:"Harmonie",pronouns:"Il",bio:"Diplomate malgré lui, rêve d'un endroit où personne ne lui demanderait de régler les querelles divines.",tags:["Théâtre","Paix","Voyages"],symbol:"☾"},
+  {id:"demo-nyx",name:"Nyx",age:"Inconnu",way:"Nihilité",pronouns:"Iel",bio:"Aime les silences confortables, les questions impossibles et les gens qui n'ont pas peur du vide.",tags:["Philosophie","Nuit","Étrange"],symbol:"∅"},
+  {id:"demo-orion",name:"Orion",age:"34 ans",way:"Finalité",pronouns:"Il",bio:"Un esprit méthodique, un humour sec et une passion parfaitement déraisonnable pour les jardins.",tags:["Jardins","Stratégie","Thé"],symbol:"♜"}
 ];
 
 let data = loadData();
@@ -177,32 +158,42 @@ function loadData(){
   }catch(e){}
   return {profiles:demoProfiles,likes:[],matches:[],blocks:[],currentUserId:"local-user"};
 }
-function saveData(){
-  // Sauvegarde locale de secours immédiate.
+
+function saveDataLocalOnly(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  // La synchronisation distante est activée uniquement après configuration
-  // d'un proxy serveur qui garde la clé JSONBin hors du navigateur.
-  if(JSONBIN_ENABLED){
-    fetch(JSONBIN_PROXY_URL,{
-      method:"PUT",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(data)
-    }).then(response=>{
-      if(!response.ok) throw new Error("Échec de synchronisation");
-    }).catch(error=>{
-      console.error("Axiøm : synchronisation JSONBin indisponible.",error);
-      toast("Sauvegarde locale effectuée ; synchronisation distante indisponible.");
-    });
-  }
 }
+
+function saveData(){
+  saveDataLocalOnly();
+  if(!JSONBIN_ENABLED) return;
+  fetch(JSONBIN_PROXY_URL,{
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  }).then(response=>{
+    if(!response.ok) throw new Error("Échec de synchronisation");
+  }).catch(error=>{
+    console.error("Axiøm : synchronisation JSONBin indisponible.",error);
+    toast("Sauvegarde locale effectuée ; synchronisation distante indisponible.");
+  });
+}
+
 async function syncFromServer(){
   if(!JSONBIN_ENABLED) return;
   try{
     const response=await fetch(JSONBIN_PROXY_URL,{method:"GET",cache:"no-store"});
     if(!response.ok) throw new Error("Lecture distante impossible");
-    const remote=await response.json();
+    const payload=await response.json();
+    // JSONBin v3 renvoie souvent { record: { ... } }
+    const remote = payload && payload.record ? payload.record : payload;
     if(remote && Array.isArray(remote.profiles) && Array.isArray(remote.likes)){
-      data=remote;
+      data = {
+        profiles: remote.profiles,
+        likes: remote.likes,
+        matches: Array.isArray(remote.matches) ? remote.matches : [],
+        blocks: Array.isArray(remote.blocks) ? remote.blocks : [],
+        currentUserId: remote.currentUserId || data.currentUserId || "local-user"
+      };
       saveDataLocalOnly();
       renderAll();
     }
@@ -211,9 +202,7 @@ async function syncFromServer(){
     toast("Données locales chargées ; serveur indisponible.");
   }
 }
-function saveDataLocalOnly(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-}
+
 function currentUser(){ return data.profiles.find(p=>p.id===data.currentUserId); }
 function otherProfiles(){ return data.profiles.filter(p=>p.id!==data.currentUserId); }
 function hasLike(from,to){ return data.likes.some(l=>l.from===from && l.to===to); }
