@@ -270,6 +270,8 @@ function saveData(){
 }
 
 function syncFromServer(){
+  toast("Test : synchronisation lancée");
+  
   if(!JSONBIN_ENABLED) return;
 
   fetch(JSONBIN_API + "/latest", {
