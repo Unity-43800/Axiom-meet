@@ -268,6 +268,7 @@ function saveData(){
     });
   }
 }
+
 function syncFromServer(){
   if(!JSONBIN_ENABLED) return;
 
@@ -285,15 +286,30 @@ function syncFromServer(){
     if(result.record &&
        Array.isArray(result.record.accounts) &&
        Array.isArray(result.record.profiles)){
+
       data = result.record;
+
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
       renderAll();
+
+      toast(
+        "Synchronisation réussie : " +
+        data.accounts.length + " comptes et " +
+        data.profiles.length + " personnages."
+      );
+
+      console.log("Données récupérées :", data);
+    } else {
+      throw new Error("Format des données JSONBin invalide");
     }
   })
   .catch(err=>{
     console.error("Erreur récupération JSONBin :", err);
+    toast("Échec de récupération : " + err.message);
   });
 }
+
 
 /* Simple hash (suffisant pour un prototype local, pas pour de la vraie sécu) */
 function simpleHash(str){
