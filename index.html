@@ -205,9 +205,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
    CONFIGURATION
    ========================================================= */
 const STORAGE_KEY = "axiom_dating_v2";
-const JSONBIN_ENABLED = false;          // rester false tant qu’il n’y a pas de proxy
-const JSONBIN_PROXY_URL = "/api/axiom"; // endpoint serveur qui garde la clé secrète
 
+const JSONBIN_ENABLED = true;
+const JSONBIN_BIN_ID = "6b2a687b27a63f3294d3a8d2";
+const JSONBIN_ACCESS_KEY = "$2a$10$XK4rZEVbfS0VzTX8m8lfs.6ovTBfy3Uouz16Iyg4oIkDkO7AkJgBG";
+const JSONBIN_API = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
 /* Démo de départ (visibles par tout le monde) */
 const demoProfiles = [
   {id:"demo-lyra", accountId:"demo", name:"Lyra", age:"Ancienne", way:"Beauté", pronouns:"Elle",
@@ -246,13 +248,51 @@ function loadData(){
 
 function saveData(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
   if(JSONBIN_ENABLED){
-    fetch(JSONBIN_PROXY_URL,{
+    fetch(JSONBIN_API,{
       method:"PUT",
-      headers:{"Content-Type":"application/json"},
+      headers:{
+        "Content-Type":"application/json",
+        "X-Master-Key":JSONBIN_ACCESS_KEY
+      },
       body:JSON.stringify(data)
-    }).catch(()=> toast("Sauvegarde locale ok ; synchro distante indisponible."));
+    })
+    .then(res=>{
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      toast("Sauvegarde JSONBin réussie ♥");
+    })
+    .catch(err=>{
+      console.error("Erreur JSONBin :",err);
+      toast("Erreur de synchronisation JSONBin.");
+    });
   }
+}
+function syncFromServer(){
+  if(!JSONBIN_ENABLED) return;
+
+  fetch(JSONBIN_API + "/latest", {
+    method:"GET",
+    headers:{
+      "X-Master-Key":JSONBIN_ACCESS_KEY
+    }
+  })
+  .then(res=>{
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  })
+  .then(result=>{
+    if(result.record &&
+       Array.isArray(result.record.accounts) &&
+       Array.isArray(result.record.profiles)){
+      data = result.record;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderAll();
+    }
+  })
+  .catch(err=>{
+    console.error("Erreur récupération JSONBin :", err);
+  });
 }
 
 /* Simple hash (suffisant pour un prototype local, pas pour de la vraie sécu) */
@@ -533,6 +573,7 @@ function renderAll(){
 
 /* démarrage */
 renderAll();
+syncFromServer();
 </script>
 </body>
 </html>
