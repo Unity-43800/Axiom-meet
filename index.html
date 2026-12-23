@@ -153,6 +153,18 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
       <h3 style="margin-top:28px;font:22px Georgia,serif">Créer / modifier un personnage</h3>
       <form id="char-form" class="formgrid">
         <input type="hidden" id="edit-char-id">
+        <form id="char-form" class="formgrid">
+  <input type="hidden" id="edit-char-id">
+
+  <div class="field">
+    <label for="c-photo">Photo du personnage</label>
+    <input type="file" id="c-photo" accept="image/png,image/jpeg,image/webp">
+    <small>Une seule photo par personnage.</small>
+    <img id="c-photo-preview" alt="Aperçu de la photo"
+      style="display:none;width:120px;height:120px;object-fit:cover;border-radius:12px;margin-top:10px">
+  </div>
+
+  <div class="field"><label>Nom du personnage</label><input id="c-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
         <div class="field"><label>Nom du personnage</label><input id="c-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
         <div class="field"><label>Âge</label><input id="c-age" maxlength="20" placeholder="Ex. 19 ans / immortel"></div>
         <div class="field"><label>Voie</label>
@@ -161,7 +173,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
             <option>Harmonie</option><option>Destruction</option><option>Nihilité</option>
             <option>Souvenir</option><option>Allégresse</option><option>Erudition</option>
             <option>Préservation</option><option>Permanence</option><option>Enigmata</option><option>Equilibre</option>
-            <option><option>Voracité</option><option>Sans Eclat</option>
+            <option>Voracité</option><option>Sans Eclat</option>
           </select>
         </div>
         <div class="field"><label>Pronoms</label><input id="c-pronouns" maxlength="30" placeholder="Elle / Il / Iel…"></div>
@@ -197,20 +209,6 @@ const STORAGE_KEY = "axiom_dating_v2";
 const TOKEN_KEY = "axiom_token";
 const API_BASE = "https://axiom.dm2kgmp2ng.workers.dev";
 
-const demoProfiles = [
-  {id:"demo-lyra", accountId:"demo", name:"Lyra", age:"Ancienne", way:"Beauté", pronouns:"Elle",
-   bio:"Collectionne les œuvres d’art et les secrets. Cherche quelqu’un qui sache soutenir une conversation jusqu’à l’aube.",
-   tags:["Art","Musique","Secrets"], symbol:"✦"},
-  {id:"demo-cael", accountId:"demo", name:"Cael", age:"27 ans", way:"Harmonie", pronouns:"Il",
-   bio:"Diplomate malgré lui, rêve d’un endroit où personne ne lui demanderait de régler les querelles divines.",
-   tags:["Théâtre","Paix","Voyages"], symbol:"☾"},
-  {id:"demo-nyx", accountId:"demo", name:"Nyx", age:"Inconnu", way:"Nihilité", pronouns:"Iel",
-   bio:"Aime les silences confortables, les questions impossibles et les gens qui n’ont pas peur du vide.",
-   tags:["Philosophie","Nuit","Étrange"], symbol:"∅"},
-  {id:"demo-orion", accountId:"demo", name:"Orion", age:"34 ans", way:"Destruction", pronouns:"Il",
-   bio:"Un esprit méthodique, un humour sec et une passion parfaitement déraisonnable pour les jardins.",
-   tags:["Jardins","Stratégie","Thé"], symbol:"♜"}
-];
 
 /* ÉTAT */
 let data = loadData();
