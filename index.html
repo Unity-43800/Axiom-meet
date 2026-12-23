@@ -249,6 +249,70 @@ async function apiRequest(path, options = {}){
   if(!res.ok) throw new Error(result.error || "Erreur serveur HTTP " + res.status);
   return result;
 }
+  async function compressProfilePhoto(file){
+  const bitmap = await createImageBitmap(file);
+  const maxSize = 600;
+
+  let width = Math.min(bitmap.width, maxSize);
+  let height = Math.round(bitmap.height * width / bitmap.width);
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  for(let resize = 0; resize < 5; resize++){
+    canvas.width = width;
+    canvas.height = height;
+    ctx.drawImage(bitmap, 0, 0, width, height);
+
+    for(let quality = 0.85; quality >= 0.35; quality -= 0.1){
+      const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, "image/webp", quality)
+      );
+
+      if(!blob) throw new Error("Impossible de convertir la photo.");
+
+      if(blob.type === "image/webp" && blob.size <= 200 * 1024){
+        bitmap.close();
+        return blob;
+      }
+    }
+
+    width = Math.round(width * 0.8);
+    height = Math.round(height * 0.8);
+  }
+
+  bitmap.close();
+  throw new Error("La photo est trop volumineuse.");
+}
+
+async function uploadProfilePhoto(profileId, file){
+  const photo = await compressProfilePhoto(file);
+
+  const headers = {
+    "Content-Type": "image/webp"
+  };
+
+  if(authToken){
+    headers.Authorization = "Bearer " + authToken;
+  }
+
+  const res = await fetch(
+    API_BASE + "/api/profiles/" + encodeURIComponent(profileId) + "/photo",
+    {
+      method: "POST",
+      headers,
+      body: photo
+    }
+  );
+
+  const result = await res.json().catch(()=>({}));
+
+  if(!res.ok){
+    throw new Error(result.error || "Erreur lors de l'envoi de la photo.");
+  }
+
+  return result;
+}
 
 async function loadCloudData(){
   const cloud = await apiRequest("/api/bootstrap");
@@ -398,7 +462,16 @@ function renderMyChars(){
   }
   root.innerHTML = list.map(p=>`
     <div class="char-item ${p.id===session.activeCharId?'active':''}" data-id="${esc(p.id)}">
-      <div class="avatar">${esc(p.symbol||p.name[0]||"✧")}</div>
+     <div class="avatar" style="overflow:hidden;position:relative">
+  <img
+    src="${API_BASE}/api/profiles/${encodeURIComponent(p.id)}/photo?v=${Date.now()}"
+    alt=""
+    style="width:100%;height:100%;object-fit:cover;display:none"
+    onload="this.style.display='block';this.nextElementSibling.style.display='none'"
+    onerror="this.style.display='none'"
+  >
+  <span>${esc(p.symbol||p.name[0]||"✧")}</span>
+</div>
       <div style="flex:1">
         <strong>${esc(p.name)}</strong>
         <small>${esc(p.way||"")} · ${esc(p.age||"")}</small>
@@ -452,10 +525,10 @@ document.getElementById("char-form").onsubmit = async (e)=>{
   e.preventDefault();
   if(!session || busy) return;
 
-  const id = document.getElementById("edit-char-id").value;
-  const name = document.getElementById("c-name").value.trim();
-  if(!name){ toast("Le nom est obligatoire."); return; }
-
+const id = document.getElementById("edit-char-id").value;
+const photoFile = document.getElementById("c-photo").files[0] || null;
+const name = document.getElementById("c-name").value.trim();
+if(!name){ toast("Le nom est obligatoire."); return; }
   const payload = {
     name,
     age:document.getElementById("c-age").value.trim(),
@@ -472,6 +545,7 @@ document.getElementById("char-form").onsubmit = async (e)=>{
       method:"POST",
       body:JSON.stringify({id, payload})
     });
+    if(photoFile) await uploadProfilePhoto(saved.id, photoFile);
     const profile = {...saved, accountId:session.accountId};
     const index = data.profiles.findIndex(p=>p.id===saved.id);
     if(index>=0) data.profiles[index] = profile;
