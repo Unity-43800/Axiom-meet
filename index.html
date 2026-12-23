@@ -430,6 +430,11 @@ function renderMyChars(){
       document.getElementById("c-pronouns").value = p.pronouns||"";
       document.getElementById("c-bio").value = p.bio||"";
       document.getElementById("c-tags").value = (p.tags||[]).join(", ");
+      const photoPreview = document.getElementById("c-photo-preview");
+if(photoPreview){
+  photoPreview.src = p.photoUrl || "";
+  photoPreview.style.display = p.photoUrl ? "block" : "none";
+}
       document.getElementById("btn-cancel-edit").style.display = "inline-block";
       document.getElementById("c-name").focus();
     };
