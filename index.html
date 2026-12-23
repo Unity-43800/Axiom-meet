@@ -153,8 +153,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
       <h3 style="margin-top:28px;font:22px Georgia,serif">Créer / modifier un personnage</h3>
       <form id="char-form" class="formgrid">
         <input type="hidden" id="edit-char-id">
-        <form id="char-form" class="formgrid">
-  <input type="hidden" id="edit-char-id">
 
   <div class="field">
     <label for="c-photo">Photo du personnage</label>
@@ -165,7 +163,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-siz
   </div>
 
   <div class="field"><label>Nom du personnage</label><input id="c-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
-        <div class="field"><label>Nom du personnage</label><input id="c-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
         <div class="field"><label>Âge</label><input id="c-age" maxlength="20" placeholder="Ex. 19 ans / immortel"></div>
         <div class="field"><label>Voie</label>
           <select id="c-way">
@@ -229,7 +226,7 @@ function loadData(){
       };
     }
   }catch(error){}
-  return {accounts:[], profiles:demoProfiles.slice(), likes:[], matches:[]};
+  return {accounts:[], profiles:[], likes:[], matches:[]};
 }
 
 function cacheData(){
@@ -321,7 +318,7 @@ async function loadCloudData(){
 
   data = {
     accounts: Array.isArray(cloud.accounts) ? cloud.accounts : [],
-    profiles: [...demoProfiles, ...serverProfiles.filter(p => !String(p.id).startsWith("demo-"))],
+  profiles: serverProfiles,
     likes: serverLikes,
     matches: []
   };
