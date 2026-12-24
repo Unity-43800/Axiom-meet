@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111019">
+<title>Axiøm — Les affinités</title>
+<style>
+:root{--bg:#111019;--panel:#1b1925;--panel2:#242130;--line:#393447;--text:#f4efff;--muted:#aaa3b8;--pink:#e8a4c7;--violet:#a995ed;--gold:#e5c98c;--green:#9bc9ad;--danger:#d98e9a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30243a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{max-width:1180px;margin:auto;padding:28px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:23px}.brand small{display:block;color:var(--pink);font:10px system-ui;letter-spacing:.32em;text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap}.navbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 15px}.navbtn.active{border-color:var(--pink);color:var(--pink);background:#342535}
+main{max-width:1180px;margin:20px auto;padding:0 24px 60px}.intro{margin:22px 0 25px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h1{font:clamp(28px,5vw,44px)/1.08 Georgia,serif;margin:8px 0}.intro p{color:var(--muted);max-width:650px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(145deg,#211e2c,#191722);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 45px #0003}
+.cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.pill{font-size:11px;color:var(--pink);border:1px solid #67475e;border-radius:999px;padding:4px 9px}
+.profile{overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#15131d}
+.profile-art{height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#65506f,#30263b 48%,#17151f 82%);font:72px Georgia,serif;color:#f1d8e9;position:relative;overflow:hidden}
+.profile-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#15131d 0,transparent 45%);pointer-events:none}
+.profile-art span{z-index:1;text-shadow:0 5px 25px #0008}.profile-art img{position:absolute;width:100%;height:100%;object-fit:cover}
+.profile-content{padding:18px}.name-line{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.name-line h2{font:26px Georgia,serif;margin:0}.age{color:var(--muted)}
+.meta{color:var(--gold);font-size:12px;margin:5px 0 12px}.bio{color:#d5cfdf;min-height:48px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.tag{font-size:11px;background:#302b3d;color:#d9cdec;border-radius:999px;padding:5px 9px}
+.actions{display:flex;gap:10px;margin-top:16px}.actions button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);font-weight:650}.pass{background:#292531;color:#d9d2e3}.like{background:linear-gradient(120deg,#bd79a7,#8875c8);border:0!important;color:white}
+.empty{padding:40px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font:22px Georgia,serif;margin-bottom:8px}
+.side h3{font:22px Georgia,serif;margin-bottom:4px}.side p{font-size:13px;color:var(--muted)}.match-list{display:grid;gap:9px;margin-top:15px}
+.match{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#211e2b}
+.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#49364d;color:#f4d8e8;font:19px Georgia,serif;flex:none;overflow:hidden;position:relative}.avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.avatar span{position:relative;z-index:1}.match strong{display:block}.match small{color:var(--muted)}.match .heart{margin-left:auto;color:var(--pink)}
+.section{display:none}.section.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#13111b;color:var(--text);outline:none}
+textarea{min-height:90px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--violet)}
+.primary{background:linear-gradient(120deg,#bd79a7,#8875c8);color:white;border:0;border-radius:11px;padding:12px 17px;font-weight:700}.secondary{background:#292531;color:#d9d2e3;border:1px solid var(--line);border-radius:11px;padding:12px 17px}
+.notice{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding:8px 12px;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eee5f5;color:#241b2a;padding:11px 17px;border-radius:999px;box-shadow:0 8px 30px #0006;display:none;z-index:5;max-width:calc(100% - 30px);text-align:center}
+.login-box{max-width:420px;margin:40px auto}.char-list{display:grid;gap:10px;margin:16px 0}.char-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#211e2b;cursor:pointer}.char-item:hover{border-color:var(--pink)}.char-item.active{border-color:var(--pink);background:#342535}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#777184;font-size:11px;text-align:center}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.side{order:2}header{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){main{padding:0 14px 40px}.panel{padding:14px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AXIØM <small>Les affinités du Panthéon</small></div>
+  <nav id="main-nav" style="display:none">
+    <button class="navbtn active" data-tab="discover">Découvrir</button>
+    <button class="navbtn" data-tab="matches">Mes matchs <span id="match-count">0</span></button>
+    <button class="navbtn" data-tab="chars">Mes personnages</button>
+    <button class="navbtn" data-tab="account">Compte</button>
+  </nav>
+</header>
+<main>
+  <section id="auth" class="section active">
+    <div class="panel login-box">
+      <div class="eyebrow">Accès au Panthéon</div><h2 style="font:28px Georgia,serif;margin:8px 0 4px">Connexion ou création</h2>
+      <p style="color:var(--muted);font-size:14px">Chaque compte est protégé par un code. Tu peux y ranger plusieurs personnages.</p>
+      <div class="formgrid" style="margin-top:18px">
+        <div class="field full"><label>Nom du compte (pseudo joueur)</label><input id="auth-name" maxlength="30" placeholder="Ex. Liora" autocomplete="username"></div>
+        <div class="field full"><label>Code d’accès (minimum 4 caractères)</label><input id="auth-code" type="password" maxlength="40" placeholder="••••••••" autocomplete="current-password"></div>
+        <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" id="btn-login" type="button">Se connecter</button><button class="secondary" id="btn-create" type="button">Créer un compte</button></div>
+      </div>
+      <div class="notice">Les comptes et personnages sont synchronisés sur le serveur Axiøm. Tu peux retrouver ton compte depuis un autre appareil.</div>
+    </div>
+  </section>
+  <section id="discover" class="section">
+    <div class="layout">
+      <div class="panel"><div class="cardtop"><span class="eyebrow">À découvrir</span><span class="pill" id="remaining">Profils disponibles</span></div><div id="discovery-card"></div></div>
+      <aside class="panel side"><h3>Personnage actif</h3><p id="active-char-label" style="margin-bottom:12px">—</p><h3>Vos affinités</h3><p>Les rencontres réciproques apparaîtront ici.</p><div id="recent-matches" class="match-list"></div><div class="notice">Un match se forme quand deux personnages se sont mutuellement likés.</div></aside>
+    </div>
+  </section>
+  <section id="matches" class="section"><div class="panel"><div class="eyebrow">Les liens réciproques</div><h2 style="font:28px Georgia,serif;margin:8px 0 4px">Mes matchs</h2><p style="color:var(--muted)">Les personnages avec lesquels l’intérêt est partagé.</p><div id="all-matches" class="match-list"></div></div></section>
+  <section id="chars" class="section">
+    <div class="panel"><div class="eyebrow">Tes âmes</div><h2 style="font:28px Georgia,serif;margin:8px 0 4px">Mes personnages</h2><p style="color:var(--muted)">Tu peux en créer plusieurs et choisir lequel est actif pour liker / matcher.</p>
+      <div id="my-chars" class="char-list"></div><h3 style="margin-top:28px;font:22px Georgia,serif">Créer / modifier un personnage</h3>
+      <form id="char-form" class="formgrid">
+        <input type="hidden" id="edit-char-id">
+        <div class="field full"><label for="c-photo">Photo du personnage</label><input type="file" id="c-photo" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG ou WebP. La photo est automatiquement convertie en WebP et compressée à 200 Ko maximum.</small><img id="c-photo-preview" alt="Aperçu de la photo" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:12px;margin-top:10px"></div>
+        <div class="field"><label for="c-name">Nom du personnage</label><input id="c-name" required maxlength="35" placeholder="Ex. Lysandre"></div>
+        <div class="field"><label for="c-age">Âge</label><input id="c-age" maxlength="20" placeholder="Ex. 19 ans / immortel"></div>
+        <div class="field"><label for="c-way">Voie</label><select id="c-way"><option>À définir</option><option>Abondance</option><option>Beauté</option><option>Harmonie</option><option>Destruction</option><option>Nihilité</option><option>Souvenir</option><option>Allégresse</option><option>Erudition</option><option>Préservation</option><option>Permanence</option><option>Enigmata</option><option>Equilibre</option><option>Voracité</option><option>Sans Eclat</option></select></div>
+        <div class="field"><label for="c-pronouns">Pronoms</label><input id="c-pronouns" maxlength="30" placeholder="Elle / Il / Iel…"></div>
+        <div class="field full"><label for="c-bio">Présentation</label><textarea id="c-bio" maxlength="500" placeholder="Quelques mots sur le personnage…"></textarea></div>
+        <div class="field full"><label for="c-tags">Centres d’intérêt (virgules)</label><input id="c-tags" maxlength="180" placeholder="Art, voyages, philosophie…"></div>
+        <div class="field full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="primary" type="submit">Enregistrer</button><button class="secondary" type="button" id="btn-cancel-edit" style="display:none">Annuler</button></div>
+      </form>
+    </div>
+  </section>
+  <section id="account" class="section"><div class="panel"><div class="eyebrow">Ton accès</div><h2 style="font:28px Georgia,serif;margin:8px 0 4px">Compte</h2><p id="account-info" style="color:var(--muted)"></p><button class="secondary" id="btn-logout" style="margin-top:16px">Se déconnecter</button><div class="notice" style="margin-top:20px">Tes données sont conservées sur le serveur Axiøm. La clé privée du serveur n'est pas présente dans cette page.</div></div></section>
+</main>
+<footer>Axiøm · Panthéon des Voies · Prototype de rencontre communautaire</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const TOKEN_KEY="axiom_token";
+const API_BASE="https://axiom.dm2kgmp2ng.workers.dev";
+let data={accounts:[],profiles:[],likes:[],matches:[]};
+let session=null;
+let authToken=localStorage.getItem(TOKEN_KEY)||"";
+let currentIndex=0;
+let busy=false;
+let previewObjectUrl=null;
+
+async function apiRequest(path,options={}){
+  const headers={...(options.body instanceof FormData?{}:{"Content-Type":"application/json"}),...(options.headers||{})};
+  if(authToken) headers.Authorization="Bearer "+authToken;
+  const res=await fetch(API_BASE+path,{...options,headers});
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(result.error||"Erreur serveur HTTP "+res.status);
+  return result;
+}
+function toast(message){
+  const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3200);
+}
+function esc(value=""){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function photoUrl(id){return API_BASE+"/api/profiles/"+encodeURIComponent(id)+"/photo?v="+Date.now();}
+function avatarHtml(profile){
+  const symbol=esc(profile.symbol||profile.name?.[0]||"✧");
+  return `<div class="avatar"><img src="${photoUrl(profile.id)}" alt="" onerror="this.remove()"><span>${symbol}</span></div>`;
+}
+function showPhotoPreview(url){
+  const img=document.getElementById("c-photo-preview");
+  img.onload=()=>img.style.display="block";
+  img.onerror=()=>{img.style.display="none";img.removeAttribute("src");};
+  img.src=url;
+}
+function clearPhotoPreview(){
+  const img=document.getElementById("c-photo-preview");
+  img.onload=null;img.onerror=null;img.removeAttribute("src");img.style.display="none";
+  if(previewObjectUrl){URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=null;}
+}
+async function compressProfilePhoto(file){
+  if(!file) throw new Error("Aucun fichier sélectionné.");
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)) throw new Error("Choisis une image PNG, JPEG ou WebP.");
+  if(!("createImageBitmap" in window)) throw new Error("Ce navigateur ne permet pas de convertir cette image.");
+  const bitmap=await createImageBitmap(file);
+  try{
+    let width=Math.min(bitmap.width,1000);
+    let height=Math.max(1,Math.round(bitmap.height*width/bitmap.width));
+    const canvas=document.createElement("canvas");
+    const ctx=canvas.getContext("2d");
+    if(!ctx) throw new Error("Impossible de préparer la photo.");
+    for(let resize=0;resize<8;resize++){
+      canvas.width=width;canvas.height=height;
+      ctx.clearRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
+      for(let quality of [0.86,0.78,0.70,0.62,0.54,0.46,0.38]){
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
+        if(!blob) throw new Error("La conversion WebP a échoué.");
+        if(blob.type!=="image/webp") throw new Error("Ton navigateur n'a pas réussi à convertir la photo en WebP. Essaie avec un autre navigateur.");
+        if(blob.size<=200*1024) return blob;
+      }
+      width=Math.round(width*0.8);height=Math.max(1,Math.round(height*0.8));
+    }
+    throw new Error("Cette photo reste trop volumineuse après compression.");
+  }finally{bitmap.close?.();}
+}
+async function uploadProfilePhoto(profileId,file){
+  const photo=await compressProfilePhoto(file);
+  const res=await fetch(API_BASE+"/api/profiles/"+encodeURIComponent(profileId)+"/photo",{
+    method:"POST",headers:{"Content-Type":photo.type,"Authorization":"Bearer "+authToken},body:photo
+  });
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(result.error||"Erreur lors de l'envoi de la photo.");
+  return result;
+}
+async function deleteProfilePhoto(profileId){
+  const res=await fetch(API_BASE+"/api/profiles/"+encodeURIComponent(profileId)+"/photo",{
+    method:"DELETE",headers:{"Authorization":"Bearer "+authToken}
+  });
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(result.error||"Impossible de supprimer la photo.");
+}
+async function loadCloudData(){
+  const cloud=await apiRequest("/api/bootstrap");
+  data={accounts:Array.isArray(cloud.accounts)?cloud.accounts:[],profiles:Array.isArray(cloud.profiles)?cloud.profiles:[],likes:Array.isArray(cloud.likes)?cloud.likes:[],matches:[]};
+  if(cloud.currentAccount){
+    session={accountId:cloud.currentAccount.id,activeCharId:null};
+    const mine=data.profiles.find(p=>p.accountId===session.accountId);
+    if(mine) session.activeCharId=mine.id;
+  }
+}
+function enterApp(){
+  document.getElementById("auth").classList.remove("active");
+  document.getElementById("main-nav").style.display="flex";
+  updateAccountInfo();renderAll();showTab("discover");
+}
+document.getElementById("btn-create").onclick=async()=>{
+  if(busy)return;
+  const name=document.getElementById("auth-name").value.trim(),code=document.getElementById("auth-code").value;
+  if(!name||code.length<4){toast("Nom + code d’au moins 4 caractères.");return;}
+  busy=true;
+  try{
+    const result=await apiRequest("/api/register",{method:"POST",body:JSON.stringify({name,code})});
+    authToken=result.token;localStorage.setItem(TOKEN_KEY,authToken);
+    await loadCloudData();session={accountId:result.account.id,activeCharId:null};
+    enterApp();showTab("chars");toast("Compte créé. Ajoute maintenant ton premier personnage.");
+  }catch(error){toast(error.message);console.error(error);}finally{busy=false;}
+};
+document.getElementById("btn-login").onclick=async()=>{
+  if(busy)return;
+  const name=document.getElementById("auth-name").value.trim(),code=document.getElementById("auth-code").value;
+  if(!name||!code){toast("Entre ton nom et ton code.");return;}
+  busy=true;
+  try{
+    const result=await apiRequest("/api/login",{method:"POST",body:JSON.stringify({name,code})});
+    authToken=result.token;localStorage.setItem(TOKEN_KEY,authToken);
+    await loadCloudData();session={accountId:result.account.id,activeCharId:null};
+    const mine=data.profiles.find(p=>p.accountId===result.account.id);if(mine)session.activeCharId=mine.id;
+    enterApp();toast("Bienvenue "+result.account.name);
+  }catch(error){toast(error.message);console.error(error);}finally{busy=false;}
+};
+document.getElementById("btn-logout").onclick=async()=>{
+  try{if(authToken)await apiRequest("/api/logout",{method:"POST"});}catch(error){console.warn(error);}
+  authToken="";localStorage.removeItem(TOKEN_KEY);session=null;
+  document.getElementById("main-nav").style.display="none";
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("auth").classList.add("active");document.getElementById("auth-code").value="";
+  toast("Déconnecté.");
+};
+document.querySelectorAll(".navbtn").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.tab)));
+function showTab(tab){
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));
+  if(tab==="chars")renderMyChars();if(tab==="matches")renderMatches();if(tab==="account")updateAccountInfo();
+}
+function myProfiles(){return session?data.profiles.filter(p=>p.accountId===session.accountId):[];}
+function activeProfile(){return session?data.profiles.find(p=>p.id===session.activeCharId)||null:null;}
+function renderMyChars(){
+  if(!session)return;
+  const list=myProfiles(),root=document.getElementById("my-chars");
+  if(!list.length){root.innerHTML='<div class="empty"><strong>Aucun personnage.</strong>Crée-en un ci-dessous.</div>';return;}
+  root.innerHTML=list.map(p=>`
+    <div class="char-item ${p.id===session.activeCharId?"active":""}" data-id="${esc(p.id)}">
+      ${avatarHtml(p)}
+      <div style="flex:1"><strong>${esc(p.name)}</strong><small>${esc(p.way||"")} · ${esc(p.age||"")}</small></div>
+      <button class="secondary" style="padding:6px 10px;font-size:12px" data-edit="${esc(p.id)}">Modifier</button>
+    </div>`).join("");
+  root.querySelectorAll(".char-item").forEach(el=>el.onclick=e=>{
+    if(e.target.closest("[data-edit]"))return;
+    session.activeCharId=el.dataset.id;currentIndex=0;renderMyChars();renderAll();
+    const active=activeProfile();if(active)toast("Personnage actif : "+active.name);
+  });
+  root.querySelectorAll("[data-edit]").forEach(btn=>btn.onclick=e=>{
+    e.stopPropagation();
+    const p=data.profiles.find(x=>x.id===btn.dataset.edit&&x.accountId===session.accountId);if(!p)return;
+    document.getElementById("edit-char-id").value=p.id;
+    document.getElementById("c-name").value=p.name||"";
+    document.getElementById("c-age").value=p.age||"";
+    document.getElementById("c-way").value=p.way||"À définir";
+    document.getElementById("c-pronouns").value=p.pronouns||"";
+    document.getElementById("c-bio").value=p.bio||"";
+    document.getElementById("c-tags").value=(p.tags||[]).join(", ");
+    document.getElementById("c-photo").value="";
+    clearPhotoPreview();showPhotoPreview(photoUrl(p.id));
+    document.getElementById("btn-cancel-edit").style.display="inline-block";
+    document.getElementById("c-name").focus();
+  });
+}
+function resetCharForm(){
+  document.getElementById("char-form").reset();
+  document.getElementById("edit-char-id").value="";
+  document.getElementById("btn-cancel-edit").style.display="none";
+  clearPhotoPreview();
+}
+document.getElementById("btn-cancel-edit").onclick=resetCharForm;
+document.getElementById("c-photo").addEventListener("change",e=>{
+  clearPhotoPreview();const file=e.target.files?.[0];if(!file)return;
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){toast("Format non accepté. Choisis PNG, JPEG ou WebP.");e.target.value="";return;}
+  previewObjectUrl=URL.createObjectURL(file);showPhotoPreview(previewObjectUrl);
+});
+document.getElementById("char-form").onsubmit=async e=>{
+  e.preventDefault();if(!session||busy)return;
+  const id=document.getElementById("edit-char-id").value;
+  const photoFile=document.getElementById("c-photo").files?.[0]||null;
+  const name=document.getElementById("c-name").value.trim();if(!name){toast("Le nom est obligatoire.");return;}
+  const payload={
+    name,age:document.getElementById("c-age").value.trim(),way:document.getElementById("c-way").value,
+    pronouns:document.getElementById("c-pronouns").value.trim(),bio:document.getElementById("c-bio").value.trim(),
+    tags:document.getElementById("c-tags").value.split(",").map(x=>x.trim()).filter(Boolean),symbol:(name[0]||"✧").toUpperCase()
+  };
+  busy=true;
+  try{
+    const saved=await apiRequest("/api/profiles",{method:"POST",body:JSON.stringify({id,payload})});
+    if(photoFile)await uploadProfilePhoto(saved.id,photoFile);
+    const profile={...saved,accountId:session.accountId};
+    const index=data.profiles.findIndex(p=>p.id===saved.id);if(index>=0)data.profiles[index]=profile;else data.profiles.push(profile);
+    session.activeCharId=saved.id;resetCharForm();renderMyChars();renderAll();updateAccountInfo();
+    toast(photoFile?"Personnage et photo enregistrés.":"Personnage enregistré sur le serveur.");
+  }catch(error){toast("Enregistrement impossible : "+error.message);console.error(error);}finally{busy=false;}
+};
+function otherProfiles(){return session?data.profiles.filter(p=>p.accountId!==session.accountId):[];}
+function hasLike(from,to){return data.likes.some(l=>l.from===from&&l.to===to);}
+function mutualMatches(){
+  if(!session?.activeCharId)return [];
+  return otherProfiles().filter(p=>!String(p.id).startsWith("demo-")&&hasLike(session.activeCharId,p.id)&&hasLike(p.id,session.activeCharId));
+}
+function renderCard(){
+  const root=document.getElementById("discovery-card"),label=document.getElementById("active-char-label"),active=activeProfile();
+  if(!active){root.innerHTML='<div class="empty"><strong>Choisis un personnage actif</strong>Va dans « Mes personnages » pour en créer ou en sélectionner un.</div>';label.textContent="Aucun personnage actif";document.getElementById("remaining").textContent="—";return;}
+  label.textContent=active.name+" ("+(active.way||"")+")";
+  const list=otherProfiles();while(currentIndex<list.length&&hasLike(session.activeCharId,list[currentIndex].id))currentIndex++;
+  const p=list[currentIndex];document.getElementById("remaining").textContent=p?`${list.length-currentIndex} profil(s) restants`:"Tour terminé";
+  if(!p){root.innerHTML='<div class="empty"><strong>Tu as fait le tour du Panthéon.</strong>Reviens plus tard ou crée de nouveaux personnages.</div>';return;}
+  root.innerHTML=`<article class="profile">
+    <div class="profile-art"><img src="${photoUrl(p.id)}" alt="" onerror="this.remove()"><span>${esc(p.symbol||"✧")}</span></div>
+    <div class="profile-content"><div class="name-line"><h2>${esc(p.name)}</h2><span class="age">${esc(p.age||"")}</span></div>
+    <div class="meta">${esc(p.way||"Voie inconnue")} · ${esc(p.pronouns||"")}</div>
+    <p class="bio">${esc(p.bio||"Cette âme n’a pas encore rédigé sa présentation.")}</p>
+    <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <div class="actions"><button class="pass" id="pass-btn">Passer</button><button class="like" id="like-btn">♥ J’aime</button></div></div></article>`;
+  document.getElementById("pass-btn").onclick=()=>{currentIndex++;renderCard();};
+  document.getElementById("like-btn").onclick=()=>like(p);
+}
+async function like(profile){
+  if(!session?.activeCharId||busy)return;
+  if(hasLike(session.activeCharId,profile.id)){currentIndex++;renderCard();return;}
+  busy=true;
+  try{
+    await apiRequest("/api/likes",{method:"POST",body:JSON.stringify({from:session.activeCharId,to:profile.id})});
+    data.likes.push({from:session.activeCharId,to:profile.id,createdAt:Date.now()});
+    toast(hasLike(profile.id,session.activeCharId)?`C’est un match avec ${profile.name} ! ♥`:"Like envoyé. À voir si l’intérêt est partagé…");
+    currentIndex++;renderAll();
+  }catch(error){toast("Like non envoyé : "+error.message);console.error(error);}finally{busy=false;}
+}
+function matchHtml(p){return `<div class="match">${avatarHtml(p)}<div><strong>${esc(p.name)}</strong><small>${esc(p.way||"")}</small></div><span class="heart">♥</span></div>`;}
+function renderMatches(){
+  if(!session)return;const matches=mutualMatches();
+  document.getElementById("all-matches").innerHTML=matches.length?matches.map(matchHtml).join(""):'<div class="empty"><strong>Pas encore de match.</strong>Les destins prennent parfois leur temps.</div>';
+  document.getElementById("recent-matches").innerHTML=matches.length?matches.slice(0,3).map(matchHtml).join(""):'<div class="empty">Tes futurs matchs apparaîtront ici.</div>';
+  document.getElementById("match-count").textContent=matches.length;
+}
+function updateAccountInfo(){
+  if(!session)return;const acc=data.accounts.find(a=>a.id===session.accountId);
+  document.getElementById("account-info").textContent=`Connecté en tant que « ${acc?.name||"?"} » · ${myProfiles().length} personnage(s)`;
+}
+function renderAll(){if(!session)return;renderCard();renderMatches();}
+async function startApp(){
+  if(!authToken)return;
+  try{await loadCloudData();if(session)enterApp();}
+  catch(error){console.warn("Session non restaurée :",error);authToken="";localStorage.removeItem(TOKEN_KEY);session=null;}
+}
+startApp();
+</script>
+</body>
+</html>
