@@ -119,8 +119,7 @@ function esc(value=""){
 }
 function photoUrl(id){return API_BASE+"/api/profiles/"+encodeURIComponent(id)+"/photo?v="+Date.now();}
 function avatarHtml(profile){
-  const symbol=esc(profile.symbol||profile.name?.[0]||"✧");
-  return `<div class="avatar"><img src="${photoUrl(profile.id)}" alt="" onerror="this.remove()"><span>${symbol}</span></div>`;
+  return `<div class="avatar"><img src="${photoUrl(profile.id)}" alt="" onerror="this.remove()"></div>`;
 }
 function showPhotoPreview(url){
   const img=document.getElementById("c-photo-preview");
