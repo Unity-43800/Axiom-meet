@@ -246,7 +246,8 @@ async function apiRequest(path, options = {}){
   if(!res.ok) throw new Error(result.error || "Erreur serveur HTTP " + res.status);
   return result;
 }
-  async function compressProfilePhoto(file){
+  
+async function compressProfilePhoto(file){
   const bitmap = await createImageBitmap(file);
   const maxSize = 600;
 
@@ -266,9 +267,9 @@ async function apiRequest(path, options = {}){
         canvas.toBlob(resolve, "image/webp", quality)
       );
 
-      if(blob.size <= 200 * 1024){
+      if(!blob) throw new Error("Impossible de convertir la photo.");
 
-      if(blob.type === "image/webp" && blob.size <= 200 * 1024){
+      if(blob.size <= 200 * 1024){
         bitmap.close();
         return blob;
       }
@@ -283,6 +284,7 @@ async function apiRequest(path, options = {}){
 }
 
 async function uploadProfilePhoto(profileId, file){
+
   const photo = await compressProfilePhoto(file);
 
   const headers = {
