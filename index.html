@@ -266,7 +266,7 @@ async function apiRequest(path, options = {}){
         canvas.toBlob(resolve, "image/webp", quality)
       );
 
-      if(!blob) throw new Error("Impossible de convertir la photo.");
+      if(blob.size <= 200 * 1024){
 
       if(blob.type === "image/webp" && blob.size <= 200 * 1024){
         bitmap.close();
