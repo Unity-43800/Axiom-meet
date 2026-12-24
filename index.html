@@ -134,28 +134,57 @@ function clearPhotoPreview(){
 }
 async function compressProfilePhoto(file){
   if(!file) throw new Error("Aucun fichier sélectionné.");
-  if(!["image/png","image/jpeg","image/webp"].includes(file.type)) throw new Error("Choisis une image PNG, JPEG ou WebP.");
-  if(!("createImageBitmap" in window)) throw new Error("Ce navigateur ne permet pas de convertir cette image.");
-  const bitmap=await createImageBitmap(file);
+
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+    throw new Error("Choisis une image PNG, JPEG ou WebP.");
+  }
+
+  const maxBytes = 200 * 1024;
+
+  // Une WebP déjà assez légère ne nécessite aucune conversion.
+  if(file.type === "image/webp" && file.size <= maxBytes){
+    return file;
+  }
+
+  const bitmap = await createImageBitmap(file);
+
   try{
-    let width=Math.min(bitmap.width,1000);
-    let height=Math.max(1,Math.round(bitmap.height*width/bitmap.width));
-    const canvas=document.createElement("canvas");
-    const ctx=canvas.getContext("2d");
+    let width = Math.min(bitmap.width, 1000);
+    let height = Math.max(1, Math.round(bitmap.height * width / bitmap.width));
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
     if(!ctx) throw new Error("Impossible de préparer la photo.");
-    for(let resize=0;resize<8;resize++){
-      canvas.width=width;canvas.height=height;
-      ctx.clearRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
-      for(let quality of [0.86,0.78,0.70,0.62,0.54,0.46,0.38]){
-        const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
-        if(!blob) throw new Error("La conversion WebP a échoué.");
-        if(blob.type!=="image/webp") throw new Error("Ton navigateur n'a pas réussi à convertir la photo en WebP. Essaie avec un autre navigateur.");
-        if(blob.size<=200*1024) return blob;
+
+    for(let resize = 0; resize < 8; resize++){
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(bitmap, 0, 0, width, height);
+
+      for(let quality of [0.86, 0.78, 0.70, 0.62, 0.54, 0.46, 0.38]){
+        const blob = await new Promise(resolve =>
+          canvas.toBlob(resolve, "image/jpeg", quality)
+        );
+
+        if(!blob) throw new Error("La conversion de la photo a échoué.");
+
+        if(blob.size <= maxBytes){
+          return blob;
+        }
       }
-      width=Math.round(width*0.8);height=Math.max(1,Math.round(height*0.8));
+
+      width = Math.round(width * 0.8);
+      height = Math.max(1, Math.round(height * 0.8));
     }
+
     throw new Error("Cette photo reste trop volumineuse après compression.");
-  }finally{bitmap.close?.();}
+
+  }finally{
+    bitmap.close?.();
+  }
 }
 async function uploadProfilePhoto(profileId,file){
   const photo=await compressProfilePhoto(file);
