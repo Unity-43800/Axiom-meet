@@ -501,9 +501,18 @@ function renderMyChars(){
       document.getElementById("c-bio").value = p.bio||"";
       document.getElementById("c-tags").value = (p.tags||[]).join(", ");
       const photoPreview = document.getElementById("c-photo-preview");
-if(photoPreview){
-  photoPreview.src = p.photoUrl || "";
-  photoPreview.style.display = p.photoUrl ? "block" : "none";
+photoPreview.style.display = "none";
+
+photoPreview.onload = ()=>{
+  photoPreview.style.display = "block";
+};
+
+photoPreview.onerror = ()=>{
+  photoPreview.style.display = "none";
+};
+
+photoPreview.src = API_BASE + "/api/profiles/" +
+  encodeURIComponent(p.id) + "/photo?v=" + Date.now();
 }
       document.getElementById("btn-cancel-edit").style.display = "inline-block";
       document.getElementById("c-name").focus();
