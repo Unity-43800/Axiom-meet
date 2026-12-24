@@ -334,7 +334,7 @@ function renderCard(){
   const p=list[currentIndex];document.getElementById("remaining").textContent=p?`${list.length-currentIndex} profil(s) restants`:"Tour terminé";
   if(!p){root.innerHTML='<div class="empty"><strong>Tu as fait le tour du Panthéon.</strong>Reviens plus tard ou crée de nouveaux personnages.</div>';return;}
   root.innerHTML=`<article class="profile">
-    <div class="profile-art"><img src="${photoUrl(p.id)}" alt="" onerror="this.remove()"><span>${esc(p.symbol||"✧")}</span></div>
+<div class="profile-art"><img src="${photoUrl(p.id)}" alt="" onerror="this.remove()"></div>
     <div class="profile-content"><div class="name-line"><h2>${esc(p.name)}</h2><span class="age">${esc(p.age||"")}</span></div>
     <div class="meta">${esc(p.way||"Voie inconnue")} · ${esc(p.pronouns||"")}</div>
     <p class="bio">${esc(p.bio||"Cette âme n’a pas encore rédigé sa présentation.")}</p>
