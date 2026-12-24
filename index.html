@@ -513,7 +513,7 @@ photoPreview.onerror = ()=>{
 
 photoPreview.src = API_BASE + "/api/profiles/" +
   encodeURIComponent(p.id) + "/photo?v=" + Date.now();
-}
+
       document.getElementById("btn-cancel-edit").style.display = "inline-block";
       document.getElementById("c-name").focus();
     };
